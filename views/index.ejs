@@ -1,0 +1,181 @@
+<%- include("partials/header.ejs")%>
+
+  <script>
+    $(document).ready(function () {
+      $('#table_id').DataTable();
+    });
+  </script>
+
+  <div class="container">
+
+    <div class="row row-cols-sm-2">
+      <div class="col">
+        <form action="buscarPorCedula" method="post">
+          <div class="form-floating mb-3">
+            <input class="form-control" type="text" name="numero_identificacion" id="numero_identificacion"
+              placeholder="Buscar Estudiante" maxlength="10" onkeypress="validar(e)">
+            <label for="numero_identificacion">Buscar Estudiante</label>
+            <button class="btn btn-success">Buscar</button>
+          </div>
+        </form>
+      </div>
+      <div class="col">
+        <a class="btn btn-primary " href="/agregarAlumno">Agregar Alumno</a>
+        <a class="btn btn-secondary " href="/">Refrescar Listado</a>
+        <a class="btn btn-info " href="/generarCarnet">Generar Carnet</a>
+      </div>
+    </div>
+
+
+    <div class="card border-primary mb-3">
+      <div class="card-header text-center h1 text-primary">
+        Lista de Alumnos sin Carnet
+      </div>
+      <div class="card-body">
+        <table id="table_id" class="display table table-bordered table-striped" style="width: 100%;">
+          <thead>
+            <tr class="table-primary">
+              <th>Id</th>
+              <th>Cedula</th>
+              <th>Alumno</th>
+              <th>Carrera</th>
+              <th>Nivel</th>
+              <th>Paralelo</th>
+              <th>Jornada</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if(results.length> 0) {
+              let a = 1
+              %>
+              <% results.forEach((alumno)=> { %>
+                <tr>
+                  <td>
+                    <%=a++%>
+                  </td>
+                  <td>
+                    <%=alumno.numero_identificacion%>
+                  </td>
+                  <td>
+                    <%=alumno.apellido1%>
+                      <%=alumno.apellido2%>
+                        <%=alumno.nombre1%>
+                          <%=alumno.nombre2%>
+                  </td>
+                  <td>
+                    <%=alumno.carrera%>
+                  </td>
+                  <td>
+                    <%=alumno.nivel%>
+                  </td>
+                  <td>
+                    <%=alumno.paralelo%>
+                  </td>
+                  <td>
+                    <%=alumno.jornada%>
+                  </td>
+                  <td>
+                    <a class="btn btn-warning btn-sm" href="modificarAlumno/<%=alumno.id%>">Editar</a>
+                    <a class="btn btn-dark btn-sm" href="impresoAlumno/<%=alumno.id%>">Impreso</a>
+                  </td>
+                </tr>
+                <% }) %>
+                  <% } else { %>
+                    <td colspan="8">No existen registros para mostrar</td>
+                    <% } %>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card">
+          <div class="card-header text-center h1 text-primary">
+            Lista de Alumnos sin Carnet
+          </div>
+          <div class="card-body table-responsive table-responsive-sm">
+            <div class="row d-flex justify-content-start">
+              <div class="col-sm-3">
+                <form action="buscarPorCedula" method="post">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" type="text" name="numero_identificacion" id="numero_identificacion"
+                      placeholder="Buscar por Cédula">
+                    <label for="numero_identificacion">Buscar por Cédula</label>
+                    <button class="btn btn-success">Buscar</button>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+            <a class="btn btn-primary mb-3 p-3" href="/agregarAlumno">Agregar Alumno</a>
+            <a class="btn btn-secondary mb-3 p-3" href="/">Refrescar Listado</a>
+            <a class="btn btn-info mb-3 p-3" href="/generarCarnet">Generar Carnet</a>
+
+            <table id="table-id" class="table table-ligth table-hover table-striped">
+              <thead>
+                <tr class="table-primary">
+                  <th>Id</th>
+                  <th>Cedula</th>
+                  <th>Alumno</th>
+                  <th>Carrera</th>
+                  <th>Nivel</th>
+                  <th>Paralelo</th>
+                  <th>Jornada</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if(results.length> 0) {
+                  let a = 1
+                  %>
+                  <% results.forEach((alumno)=> { %>
+                    <tr>
+                      <td>
+                        <%=a++%>
+                      </td>
+                      <td>
+                        <%=alumno.numero_identificacion%>
+                      </td>
+                      <td>
+                        <%=alumno.apellido1%>
+                          <%=alumno.apellido2%>
+                            <%=alumno.nombre1%>
+                              <%=alumno.nombre2%>
+                      </td>
+                      <td>
+                        <%=alumno.carrera%>
+                      </td>
+                      <td>
+                        <%=alumno.nivel%>
+                      </td>
+                      <td>
+                        <%=alumno.paralelo%>
+                      </td>
+                      <td>
+                        <%=alumno.jornada%>
+                      </td>
+                      <td>
+                        <a class="btn btn-warning" href="modificarAlumno/<%=alumno.id%>">Editar</a>
+                        <a class="btn btn-dark" href="impresoAlumno/<%=alumno.id%>">Impreso</a>
+                      </td>
+                    </tr>
+                    <% }) %>
+                      <% } else { %>
+                        <td colspan="8">No existen registros para mostrar</td>
+                        <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> -->
+
+
+  <%- include("partials/footer.ejs")%>

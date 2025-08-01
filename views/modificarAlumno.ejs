@@ -1,0 +1,235 @@
+<%- include("partials/header.ejs")%>
+  <div class="container">
+    <div class="row  d-flex justify-content-center">
+      <div class="col-sm">
+        <div class="card">
+          <div class="card-header">
+            <h1 class="text-center">Modifcar estudiante</h1>
+          </div>
+          <div class="card-body">
+            <form action="/modificarAlumno" method="post">
+              <div class="row g-2">
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" id="id" name="id" value="<%=result.id%>" hidden>
+                    <input type="text" class="form-control" id="numero_identificacion" name="numero_identificacion"
+                      placeholder="Cédula" value="<%=result.numero_identificacion%>">
+                    <label for="numero_identificacion">Cédula</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="nombre1" name="nombre1" placeholder="Primer Nombre"
+                      value="<%=result.nombre1%>">
+                    <label for="nombre1">Primer Nombre</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="nombre2" name="nombre2" placeholder="Segundo Nombre"
+                      value="<%=result.nombre2%>">
+                    <label for="nombre2">Segundo Nombre</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="apellido1" name="apellido1"
+                      placeholder="Primer Apellido" value="<%=result.apellido1%>">
+                    <label for="apellido1">Primer Apellido</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="apellido2" name="apellido2"
+                      placeholder="Segundo Apellido" value="<%=result.apellido2%>">
+                    <label for="apellido2">Segundo Apellido</label>
+                  </div>
+                </div>
+              </div>
+              <!-- Segunda fila -->
+              <div class="row g-2">
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="carrera" id="carrera">
+                      <option value="DESARROLLO DE SOFTWARE" <% if(result.carrera=="DESARROLLO DE SOFTWARE" ){%>
+                        <%="selected"%>
+                          <%}%>>DESARROLLO DE SOFTWARE
+                      </option>
+                      <option value="DISEÑO GRÁFICO Y MULTIMEDIA" <%if(result.carrera=="DISEÑO GRÁFICO Y MULTIMEDIA"
+                        ){%>
+                        <%="selected"%>
+                          <%}%>
+                            >DISEÑO GRÁFICO Y MULTIMEDIA
+                      </option>
+                      <option value="SEGURIDAD E HIGIENE DEL TRABAJO"
+                        <%if(result.carrera=="SEGURIDAD E HIGIENE DEL TRABAJO" ){%>
+                        <%="selected"%>
+                          <%}%>
+                            >SEGURIDAD E HIGIENE DEL TRABAJO
+                      </option>
+                      <option value="ADMINISTRACIÓN FINANCIERA" <% if(result.carrera=="ADMINISTRACIÓN FINANCIERA" ){%>
+                        <%="selected"%>
+                          <%}%>>ADMINISTRACIÓN FINANCIERA
+                      </option>
+                      <option value="CONTABILIDAD Y ASESORÍA TRIBUTARIA" <%
+                        if(result.carrera=="CONTABILIDAD Y ASESORÍA TRIBUTARIA" ){%>
+                        <%="selected"%>
+                          <%}%>>CONTABILIDAD Y
+                            ASESORÍA
+                            TRIBUTARIA
+                      </option>
+                      <option value="GASTRONOMÍA" <% if(result.carrera=="GASTRONOMÍA" ){%>
+                        <%="selected"%>
+                          <%}%>>GASTRONOMÍA
+                      </option>
+                      <option value="CONTROL DE INCENDIOS Y OPERACIONES DE RESCATE" <%
+                        if(result.carrera=="CONTROL DE INCENDIOS Y OPERACIONES DE RESCATE" ){%>
+                        <%="selected"%>
+                          <%}%>>CONTROL DE INCENDIOS Y OPERACIONES
+                            DE RESCATE
+                      </option>
+                      <option value="MARKETING DIGITAL Y GESTIÓN DE NEGOCIOS" <%
+                        if(result.carrera=="MARKETING DIGITAL Y GESTIÓN DE NEGOCIOS" ){%>
+                        <%="selected"%>
+                          <%}%>>MARKETING DIGITAL Y GESTIÓN DE NEGOCIOS
+                      </option>
+                    </select>
+                    <label for="carrera">Carrera</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="nivel" id="nivel">
+                      <option value="1RO" <% if(result.nivel=="1RO" ){%>
+                        <%="selected"%>
+                          <%}%>>PRIMERO
+                      </option>
+                      <option value="2DO" <% if(result.nivel=="2DO" ){%>
+                        <%="selected"%>
+                          <%}%>>SEGUNDO
+                      </option>
+                      <option value="3RO" <% if(result.nivel=="3RO" ){%>
+                        <%="selected"%>
+                          <%}%>>TERCERO
+                      </option>
+                      <option value="4TO" <% if(result.nivel=="4TO" ){%>
+                        <%="selected"%>
+                          <%}%>>CUARTO
+                      </option>
+                      <option value="5TO" <% if(result.nivel=="5TO" ){%>
+                        <%="selected"%>
+                          <%}%>>QUINTO
+                      </option>
+                    </select>
+                    <label for="nivel">Nivel</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="paralelo" id="paralelo">
+                      <option value="A" <% if(result.paralelo=="A" ){%>
+                        <%="selected"%>
+                          <%}%>>A
+                      </option>
+                      <option value="B" <% if(result.paralelo=="B" ){%>
+                        <%="selected"%>
+                          <%}%>>B
+                      </option>
+                    </select>
+                    <label for="paralelo">Paralelo</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="jornada" id="jornada">
+                      <option value="MATUTINA" <% if(result.jornada=="MATUTINA" ){%>
+                        <%="selected"%>
+                          <%}%>>MATUTINA
+                      </option>
+                      <option value="VESPERTINA" <% if(result.jornada=="VESPERTINA" ){%>
+                        <%="selected"%>
+                          <%}%>>VESPERTINA
+                      </option>
+                      <option value="NOCTURNA" <% if(result.jornada=="NOCTURNA" ){%>
+                        <%="selected"%>
+                          <%}%>>NOCTURNA
+                      </option>
+                    </select>
+                    <label for="jornada">Jornada</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <select class="form-select" name="periodo_academico" id="periodo_academico">
+                      <option value="2023-I" <% if(result.periodo_academico=="2023-I" ){%>
+                        <%="selected"%>
+                          <%}%>>2023-I
+                      </option>
+                      <option value="2023-II" <% if(result.periodo_academico=="2023-II" ){%>
+                        <%="selected"%>
+                          <%}%>>2023-II
+                      </option>
+                      <option value="2024-I" <% if(result.periodo_academico=="2024-I" ){%>
+                        <%="selected"%>
+                          <%}%>>2024-I
+                      </option>
+                      <option value="2024-II" <% if(result.periodo_academico=="2024-II" ){%>
+                        <%="selected"%>
+                          <%}%>>2024-II
+                      </option>
+                      <option value="2025-I" <% if(result.periodo_academico=="2025-I" ){%>
+                        <%="selected"%>
+                          <%}%>>2025-I
+                      </option>
+                      <option value="2025-II" <% if(result.periodo_academico=="2025-II" ){%>
+                        <%="selected"%>
+                          <%}%>>2025-II
+                      </option>
+                    </select>
+                    <label for="periodo_academico">Período Académico</label>
+                  </div>
+                </div>
+              </div>
+              <!-- Tercera fila -->
+              <div class="row g-2">
+                <div class="col-md">
+                  <div class="form-floating">
+                    <select class="form-select" name="tipo_sangre" id="tipo_sangre">
+                      <option value="O+">O+</option>
+                    </select>
+                    <label for="tipo_sangre">Tipo de Sangre</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <select class="form-select" name="impreso" id="impreso">
+                      <option value="SI" <% if(result.impreso=="SI" ){%>
+                        <%="selected"%>
+                          <%}%>>SI
+                      </option>
+                      <option value="NO" <% if(result.impreso=="NO" ){%>
+                        <%="selected"%>
+                          <%}%>>NO
+                      </option>
+                    </select>
+                    <label for="impreso">Impreso</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <button class="form-control btn btn-outline-primary py-0">Actualizar</button>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <a class="form-control btn btn-outline-secondary align-content-center" href="/">Cancelar</a>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%- include("partials/footer.ejs")%>

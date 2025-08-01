@@ -1,0 +1,146 @@
+<%- include("partials/header.ejs")%>
+  <div class="container">
+    <div class="row  d-flex justify-content-center">
+      <div class="col-sm">
+        <div class="card">
+          <div class="card-header">
+            <h1 class="text-center">Ingresar nuevo estudiante</h1>
+          </div>
+          <div class="card-body">
+            <form action="agregarAlumno" method="post">
+              <div class="row g-2">
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="numero_identificacion" name="numero_identificacion"
+                      placeholder="Cédula">
+                    <label for="numero_identificacion">Cédula</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="nombre1" name="nombre1" placeholder="Primer Nombre">
+                    <label for="nombre1">Primer Nombre</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="nombre2" name="nombre2" placeholder="Segundo Nombre">
+                    <label for="nombre2">Segundo Nombre</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="apellido1" name="apellido1"
+                      placeholder="Primer Apellido">
+                    <label for="apellido1">Primer Apellido</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="apellido2" name="apellido2"
+                      placeholder="Segundo Apellido">
+                    <label for="apellido2">Segundo Apellido</label>
+                  </div>
+                </div>
+              </div>
+              <!-- Segunda fila -->
+              <div class="row g-2">
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="carrera" id="carrera">
+                      <option value="DESARROLLO DE SOFTWARE">DESARROLLO DE SOFTWARE</option>
+                      <option value="DISEÑO GRÁFICO Y MULTIMEDIA">DISEÑO GRÁFICO Y MULTIMEDIA</option>
+                      <option value="SEGURIDAD E HIGIENE DEL TRABAJO">SEGURIDAD E HIGIENE DEL TRABAJO</option>
+                      <option value="ADMINISTRACIÓN FINANCIERA">ADMINISTRACIÓN FINANCIERA</option>
+                      <option value="CONTABILIDAD Y ASESORÍA TRIBUTARIA">CONTABILIDAD Y ASESORÍA TRIBUTARIA</option>
+                      <option value="GASTRONOMÍA">GASTRONOMÍA</option>
+                      <option value="CONTROL DE INCENDIOS Y OPERACIONES DE RESCATE">CONTROL DE INCENDIOS Y OPERACIONES
+                        DE RESCATE</option>
+                      <option value="MARKETING DIGITAL Y GESTIÓN DE NEGOCIOS">MARKETING DIGITAL Y GESTIÓN DE NEGOCIOS
+                      </option>
+                    </select>
+                    <label for="carrera">Carrera</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="nivel" id="nivel">
+                      <option value="1RO">PRIMERO</option>
+                      <option value="2DO">SEGUNDO</option>
+                      <option value="3RO">TERCERO</option>
+                      <option value="4TO">CUARTO</option>
+                      <option value="5TO">QUINTO</option>
+                    </select>
+                    <label for="nivel">Nivel</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="paralelo" id="paralelo">
+                      <option value="A">A</option>
+                      <option value="B">B</option>
+                    </select>
+                    <label for="paralelo">Paralelo</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" name="jornada" id="jornada">
+                      <option value="MATUTINA">MATUTINA</option>
+                      <option value="VESPERTINA">VESPERTINA</option>
+                      <option value="NOCTURNA">NOCTURNA</option>
+                    </select>
+                    <label for="jornada">Jornada</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <select class="form-select" name="periodo_academico" id="periodo_academico">
+                      <option value="2023-I">2023-I</option>
+                      <option value="2023-II">2023-II</option>
+                      <option value="2024-I">2024-I</option>
+                      <option value="2024-II">2024-II</option>
+                      <option value="2025-I">2025-I</option>
+                      <option value="2025-II">2025-II</option>
+                    </select>
+                    <label for="periodo_academico">Período Académico</label>
+                  </div>
+                </div>
+              </div>
+              <!-- Tercera fila -->
+              <div class="row g-2">
+                <div class="col-md">
+                  <div class="form-floating">
+                    <select class="form-select" name="tipo_sangre" id="tipo_sangre">
+                      <option value="O+">O+</option>
+                    </select>
+                    <label for="tipo_sangre">Tipo de Sangre</label>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <!-- <select class="form-select" name="impreso" id="impreso" hidden>
+                      <option value="SI">SI</option>
+                      <option value="NO" selected>NO</option>
+                    </select> -->
+                    <!-- <label for="impreso">Impreso</label> -->
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <button class="form-control btn btn-outline-primary py-0">Guardar</button>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="form-floating">
+                    <a class="form-control btn btn-outline-secondary align-content-center" href="/">Cancelar</a>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%- include("partials/footer.ejs")%>
